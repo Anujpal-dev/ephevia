@@ -574,266 +574,340 @@ if (loading) {
   }
 
   return (
-    <main className="h-screen bg-[#060606] text-white overflow-hidden flex flex-col">
+  <main className="h-screen bg-[#060606] text-white overflow-hidden flex flex-col">
 
-      {/* TOP BAR */}
-      <div className="h-[58px] border-b border-zinc-900 flex items-center justify-between px-5">
+    {/* TOP BAR */}
+    <div
+      className="
+      w-full
+      border-b
+      border-zinc-900
+      bg-black/80
+      backdrop-blur-xl
+      px-4
+      md:px-5
+      py-3
+      flex
+      flex-col
+      md:flex-row
+      gap-4
+      md:gap-0
+      justify-between
+      md:items-center
+      z-50
+      "
+    >
 
-        {/* LEFT */}
-        <div className="flex items-center gap-5">
+      {/* LEFT */}
+      <div className="flex flex-wrap items-center gap-3 md:gap-5">
 
-          <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3">
 
-            <span className="text-zinc-500 text-sm uppercase tracking-widest">
-              ROOM ID
-            </span>
+          <span className="text-zinc-500 text-[11px] md:text-sm uppercase tracking-widest">
+            ROOM ID
+          </span>
 
-            <div className="px-4 h-[36px] rounded-full border border-zinc-800 bg-zinc-950 flex items-center text-[#00d084] text-sm font-medium">
-              {roomId}
-            </div>
+          <div className="px-3 md:px-4 h-[36px] rounded-full border border-zinc-800 bg-zinc-950 flex items-center text-[#00d084] text-xs md:text-sm font-medium">
+            {roomId}
           </div>
-
-          {/* Copy */}
-          <button
-            onClick={copyRoomId}
-            className="flex items-center gap-2 text-sm uppercase text-white hover:text-zinc-300 transition cursor-pointer"
-          >
-            {copiedId ? "COPIED!" : "COPY ID"}
-          </button>
-
-          {/* Share */}
-          <button
-            onClick={shareRoomLink}
-            className="flex items-center gap-2 text-sm uppercase text-white hover:text-zinc-300 transition cursor-pointer"
-          >
-            {copiedLink
-              ? "COPIED!"
-              : "SHARE LINK"}
-          </button>
         </div>
 
-        {/* RIGHT */}
-        <div className="flex items-center gap-5">
+        {/* Copy */}
+        <button
+          onClick={copyRoomId}
+          className="text-xs md:text-sm uppercase text-white hover:text-zinc-300 transition cursor-pointer"
+        >
+          {copiedId
+            ? "COPIED!"
+            : "COPY ID"}
+        </button>
 
-          {/* Timer */}
-          <div className="flex items-center gap-3">
+        {/* Share */}
+        <button
+          onClick={shareRoomLink}
+          className="text-xs md:text-sm uppercase text-white hover:text-zinc-300 transition cursor-pointer"
+        >
+          {copiedLink
+            ? "COPIED!"
+            : "SHARE LINK"}
+        </button>
 
-            <span className="text-zinc-500 text-sm uppercase tracking-widest">
-              SELF-DESTRUCT
-            </span>
-
-            <div className="px-4 h-[36px] rounded-full bg-[#2a1b00] text-orange-400 flex items-center text-sm font-semibold">
-              {formattedTime}
-            </div>
-          </div>
-
-          {/* Github
-          <div className="h-[38px] px-4 rounded-xl border border-zinc-800 flex items-center gap-3 text-white">
-            <span>51</span>
-            <span>☆</span>
-          </div> */}
-
-          {/* Destroy */}
-          <button
-            onClick={destroyRoom}
-            className="h-[38px] px-5 rounded-xl border border-zinc-800 hover:border-red-500/40 hover:bg-red-500/10 transition-all text-sm uppercase cursor-pointer"
-          >
-            DESTROY NOW
-          </button>
-
-        </div>
       </div>
 
-      {/* CHAT AREA */}
-      <div className="flex-1 overflow-y-auto relative">
+      {/* RIGHT */}
+      <div className="flex flex-wrap items-center gap-3 md:gap-5">
 
-        {/* Empty State */}
-        {messages.length === 0 && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
+        {/* Timer */}
+        <div className="flex items-center gap-3">
 
-            <h1 className="text-4xl font-semibold text-zinc-300">
-              No messages yet
-            </h1>
+          <span className="text-zinc-500 text-[11px] md:text-sm uppercase tracking-widest">
+            SELF-DESTRUCT
+          </span>
 
-            <p className="text-zinc-600 mt-3 text-lg">
-              Start the conversation
-              by sending a message
-              below.
-            </p>
+          <div className="px-4 h-[36px] rounded-full bg-[#2a1b00] text-orange-400 flex items-center text-sm font-semibold">
+            {formattedTime}
           </div>
-        )}
+        </div>
 
-        {/* Messages */}
-        <div className="p-8 space-y-5 pb-40">
+        {/* Destroy */}
+        <button
+          onClick={destroyRoom}
+          className="
+          h-[38px]
+          px-4
+          md:px-5
+          rounded-xl
+          border
+          border-zinc-800
+          hover:border-red-500/40
+          hover:bg-red-500/10
+          transition-all
+          text-xs
+          md:text-sm
+          uppercase
+          cursor-pointer
+          "
+        >
+          DESTROY NOW
+        </button>
 
-          {messages.map((msg) => {
-            const isOwn =
-              msg.sender ===
-              username.current;
+      </div>
+    </div>
 
-            return (
-              <div
-                key={msg.id}
-                className={`flex flex-col ${isOwn
+    {/* CHAT AREA */}
+    <div
+      className="
+      flex-1
+      overflow-y-auto
+      relative
+      px-4
+      md:px-8
+      pt-6
+      pb-40
+      "
+    >
+
+      {/* Empty State */}
+      {messages.length === 0 && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+
+          <h1 className="text-2xl md:text-4xl font-semibold text-zinc-300">
+            No messages yet
+          </h1>
+
+          <p className="text-zinc-600 mt-3 text-sm md:text-lg">
+            Start the conversation
+            by sending a message
+            below.
+          </p>
+
+        </div>
+      )}
+
+      {/* Messages */}
+      <div className="space-y-6">
+
+        {messages.map((msg) => {
+          const isOwn =
+            msg.sender ===
+            username.current;
+
+          return (
+            <div
+              key={msg.id}
+              className={`flex flex-col ${
+                isOwn
                   ? "items-end"
                   : "items-start"
-                  }`}
+              }`}
+            >
+
+              {/* Top Info */}
+              <div className="flex items-center gap-2 mb-2">
+
+                {!isOwn && (
+                  <>
+                    <img
+                      src="https://api.dicebear.com/7.x/thumbs/svg?seed=user"
+                      className="w-6 h-6 rounded-full"
+                    />
+
+                    <span className="text-[#00d084] text-xs md:text-sm font-medium">
+                      anonymous-user
+                    </span>
+
+                    <span className="text-zinc-500 text-xs md:text-sm">
+                      {msg.createdAt
+                        ? new Date(
+                            msg.createdAt
+                          ).toLocaleTimeString(
+                            [],
+                            {
+                              hour:
+                                "2-digit",
+                              minute:
+                                "2-digit",
+                            }
+                          )
+                        : ""}
+                    </span>
+                  </>
+                )}
+
+                {isOwn && (
+                  <>
+                    <span className="text-[#00d084] text-xs md:text-sm font-bold uppercase">
+                      YOU
+                    </span>
+
+                    <span className="text-zinc-500 text-xs md:text-sm">
+                      {msg.createdAt
+                        ? new Date(
+                            msg.createdAt
+                          ).toLocaleTimeString(
+                            [],
+                            {
+                              hour:
+                                "2-digit",
+                              minute:
+                                "2-digit",
+                            }
+                          )
+                        : ""}
+                    </span>
+
+                    <img
+                      src="https://api.dicebear.com/7.x/thumbs/svg?seed=you"
+                      className="w-6 h-6 rounded-full"
+                    />
+                  </>
+                )}
+              </div>
+
+              {/* Bubble */}
+              <div
+                className={`
+                px-5
+                py-4
+                rounded-[26px]
+                max-w-[85vw]
+                md:max-w-[420px]
+                text-base
+                md:text-lg
+                break-words
+                ${
+                  isOwn
+                    ? "bg-[#3f7f57] text-white"
+                    : "bg-zinc-900 text-white"
+                }
+                `}
               >
 
-                {/* Top Info */}
-                <div className="flex items-center gap-2 mb-2">
+                {msg.image && (
+                  <img
+                    src={msg.image}
+                    className="rounded-2xl mb-3 max-w-full"
+                  />
+                )}
 
-                  {!isOwn && (
-                    <>
-                      <img
-                        src="https://api.dicebear.com/7.x/thumbs/svg?seed=user"
-                        className="w-6 h-6 rounded-full"
-                      />
-
-                      <span className="text-[#00d084] text-sm font-medium">
-                        anonymous-user
-                      </span>
-
-                      <span className="text-zinc-500 text-sm">
-                        {msg.createdAt
-                          ? new Date(
-                            msg.createdAt
-                          ).toLocaleTimeString(
-                            [],
-                            {
-                              hour:
-                                "2-digit",
-                              minute:
-                                "2-digit",
-                            }
-                          )
-                          : ""}
-                      </span>
-                    </>
-                  )}
-
-                  {isOwn && (
-                    <>
-                      <span className="text-[#00d084] text-sm font-bold uppercase">
-                        YOU
-                      </span>
-
-                      <span className="text-zinc-500 text-sm">
-                        {msg.createdAt
-                          ? new Date(
-                            msg.createdAt
-                          ).toLocaleTimeString(
-                            [],
-                            {
-                              hour:
-                                "2-digit",
-                              minute:
-                                "2-digit",
-                            }
-                          )
-                          : ""}
-                      </span>
-
-                      <img
-                        src="https://api.dicebear.com/7.x/thumbs/svg?seed=you"
-                        className="w-6 h-6 rounded-full"
-                      />
-                    </>
-                  )}
-                </div>
-
-                {/* Bubble */}
-                <div
-                  className={`
-          px-6
-          py-4
-          rounded-[26px]
-          max-w-[420px]
-          text-lg
-          break-words
-          ${isOwn
-                      ? "bg-[#3f7f57] text-white"
-                      : "bg-zinc-900 text-white"
-                    }
-        `}
-                >
-
-                  {msg.image && (
-                    <img
-                      src={msg.image}
-                      className="rounded-2xl mb-3"
-                    />
-                  )}
-
-                  {msg.text}
-                </div>
-
-                {/* Bottom */}
-                <div className="mt-2 px-2">
-
-                  {isOwn && (
-                    <span className="text-zinc-500 text-xs">
-                      {msg.seen
-                        ? "✓ Read"
-                        : "Sent"}
-                    </span>
-                  )}
-
-                </div>
+                {msg.text}
               </div>
-            );
-          })}
 
-        </div>
+              {/* Bottom */}
+              <div className="mt-2 px-2">
+
+                {isOwn && (
+                  <span className="text-zinc-500 text-xs">
+                    {msg.seen
+                      ? "✓ Read"
+                      : "Sent"}
+                  </span>
+                )}
+
+              </div>
+
+            </div>
+          );
+        })}
+
       </div>
+    </div>
 
-      {/* INPUT BAR */}
-      <div className="p-6">
+    {/* INPUT BAR */}
+    <div
+      className="
+      fixed
+      bottom-0
+      left-0
+      right-0
+      z-50
+      bg-black/90
+      backdrop-blur-xl
+      border-t
+      border-white/10
+      px-3
+      md:px-6
+      py-4
+      "
+    >
 
-        <div className="max-w-5xl mx-auto h-[64px] rounded-full bg-zinc-800/60 backdrop-blur-xl flex items-center px-6">
+      <div className="max-w-5xl mx-auto flex items-center gap-3">
 
-          <input
-            type="text"
-            placeholder="Type message..."
-            value={message}
-            onChange={(e) =>
-              setMessage(
-                e.target.value
-              )
+        <input
+          type="text"
+          placeholder="Type message..."
+          value={message}
+          onChange={(e) =>
+            setMessage(
+              e.target.value
+            )
+          }
+          onKeyDown={(e) => {
+            if (
+              e.key === "Enter"
+            ) {
+              sendMessage();
             }
-            onKeyDown={(e) => {
-              if (
-                e.key === "Enter"
-              ) {
-                sendMessage();
-              }
-            }}
-            className="flex-1 bg-transparent outline-none text-lg placeholder:text-zinc-400"
-          />
+          }}
+          className="
+          flex-1
+          h-14
+          rounded-full
+          bg-zinc-900
+          px-5
+          text-white
+          outline-none
+          text-base
+          placeholder:text-zinc-500
+          "
+        />
 
-          <button
-            onClick={sendMessage}
-            disabled={!message.trim()}
-            className={`
-    w-11
-    h-11
-    rounded-full
-    flex
-    items-center
-    justify-center
-    text-xl
-    transition-all
-    ${message.trim()
+        <button
+          onClick={sendMessage}
+          disabled={!message.trim()}
+          className={`
+            w-12
+            h-12
+            min-w-[48px]
+            rounded-full
+            flex
+            items-center
+            justify-center
+            text-xl
+            transition-all
+            ${
+              message.trim()
                 ? "bg-white text-black cursor-pointer"
                 : "bg-zinc-700 text-zinc-500 cursor-not-allowed"
-              }
-  `}
-          >
-            ↑
-          </button>
+            }
+          `}
+        >
+          ↑
+        </button>
 
-        </div>
       </div>
-    </main>
-  );
+    </div>
+
+  </main>
+);
 }
